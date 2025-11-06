@@ -8,8 +8,12 @@ export class UsersService {
   // Service methods would go here
   createUser(createUserDto: CreateUserDto) {
     console.log(createUserDto);
-    
+
     const createdUser = new this.userModel(createUserDto);
     return createdUser.save();
+  }
+
+  findByEmail(email: string) {
+    return this.userModel.findOne({ email }).exec();
   }
 }
