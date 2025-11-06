@@ -6,7 +6,7 @@ import { UsersModule } from './users/users.module';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({
-  imports: [AuthModule, UsersModule, MongooseModule.forRoot('mongodb+srv://webandcrafts:asd123mnb@cluster0.60gaknu.mongodb.net/')],
+  imports: [AuthModule, UsersModule, MongooseModule.forRoot(MONGO_URI)],
   controllers: [AppController],
   providers: [AppService],
 })
